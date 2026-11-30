@@ -13,7 +13,7 @@ const sezioni = [
   {
     titolo: 'Da ospite',
     testo: [
-      'Se giochi senza account non raccogliamo nessun dato personale: la partita resta nel tuo browser e il punteggio non viene salvato.',
+      'Se giochi senza account non raccogliamo nessun dato personale: la partita resta nel tuo browser e il punteggio non viene salvato. Contiamo solo le visite in forma anonima, come spiegato in “Statistiche delle visite”.',
     ],
   },
   {
@@ -37,9 +37,16 @@ const sezioni = [
     ],
   },
   {
+    titolo: 'Statistiche delle visite',
+    testo: [
+      "Usiamo Vercel Web Analytics per sapere quante persone visitano il sito e quali pagine aprono. Per ogni visita registra data e ora, pagina, sito di provenienza, zona geografica approssimativa, tipo di dispositivo, sistema operativo e browser.",
+      "Secondo Vercel questi dati sono anonimi e non sono collegati a una persona o a un indirizzo IP. Chi visita è riconosciuto da un codice ricavato dalla richiesta, e la sessione di visita viene scartata dopo 24 ore. Il servizio non usa cookie di terze parti e non segue le persone su altri siti.",
+    ],
+  },
+  {
     titolo: 'Cookie e memoria del browser',
     testo: [
-      "Non usiamo cookie di profilazione né strumenti di statistica. Il browser conserva solo la sessione di accesso, per non chiederti la password a ogni visita, e la calibrazione del metro.",
+      "Non usiamo cookie di profilazione. Il browser conserva solo la sessione di accesso, per non chiederti la password a ogni visita, e la calibrazione del metro.",
     ],
   },
   {
@@ -82,7 +89,7 @@ export default function PrivacyPage() {
           </Link>
         </div>
 
-        <p className="mt-8 text-sm text-sbiadito">Ultimo aggiornamento: 17 novembre 2026</p>
+        <p className="mt-8 text-sm text-sbiadito">Ultimo aggiornamento: 30 novembre 2026</p>
       </main>
     </>
   )
