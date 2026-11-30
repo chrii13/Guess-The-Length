@@ -220,7 +220,7 @@ Progetto open source disponibile per uso personale e commerciale.
 
 ## 👤 Autore
 
-**Christian Petrone** - christianpetrone03@gmail.com
+**Christian Petrone** - per segnalazioni usa le [issue su GitHub](https://github.com/chrii13/Guess-The-Length/issues)
 
 ---
 

@@ -9,8 +9,18 @@ const display = Anton({ subsets: ['latin'], weight: '400', variable: '--font-dis
 const corpo = Archivo({ subsets: ['latin'], variable: '--font-corpo' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://guessthelength.vercel.app'),
   title: 'Guess the Length - Indovina la Lunghezza',
   description: 'Gioco interattivo: allunga il metro per indovinare la lunghezza esatta! Diventa il maestro delle misurazioni.',
+  // Titolo e testo dell'anteprima quando il link viene condiviso; l'immagine è in app/opengraph-image.tsx
+  openGraph: {
+    title: 'Guess the Length',
+    description: 'Allunga il metro a occhio. Vince chi sbaglia meno.',
+    siteName: 'Guess the Length',
+    locale: 'it_IT',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image' },
   manifest: '/manifest.webmanifest',
   applicationName: 'Guess the Length',
   appleWebApp: {

@@ -14,6 +14,7 @@ import { sanitizeString } from '@/lib/sanitize'
 import { NewBestScore } from '@/components/NewBestScore'
 import { Confronto } from '@/components/Confronto'
 import { Cifra } from '@/components/Cifra'
+import { CondividiPunteggio } from '@/components/CondividiPunteggio'
 
 interface Round {
   target: number
@@ -322,7 +323,7 @@ export default function PlayPage() {
             ))}
           </ul>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <button
               onClick={() => {
                 setGameFinished(false)
@@ -337,6 +338,7 @@ export default function PlayPage() {
             >
               Rigioca
             </button>
+            <CondividiPunteggio punteggio={totalScore} />
             {!ospite && (
               <button onClick={() => router.push('/result')} className="btn btn-linea">
                 Vedi resoconto

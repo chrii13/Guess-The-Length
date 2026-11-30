@@ -3,24 +3,45 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Navbar } from '@/components/Navbar'
-import { getLeaderboard, type Score } from '@/lib/scores'
+import { getLeaderboard, getWeeklyLeaderboard, type Score } from '@/lib/scores'
 import { formatLength } from '@/lib/game'
 import { sanitizeString } from '@/lib/sanitize'
 
+type Periodo = 'sempre' | 'settimana'
+
 export default function LeaderboardPage() {
+  const [periodo, setPeriodo] = useState<Periodo>('sempre')
   const [scores, setScores] = useState<Score[]>([])
   const [loading, setLoading] = useState(true)
+  const [nonDisponibile, setNonDisponibile] = useState(false)
 
   useEffect(() => {
     loadLeaderboard()
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [periodo])
 
   const loadLeaderboard = async () => {
     setLoading(true)
-    const data = await getLeaderboard(20)
-    setScores(data)
+    setNonDisponibile(false)
+    try {
+      setScores(periodo === 'sempre' ? await getLeaderboard(20) : await getWeeklyLeaderboard(20))
+    } catch {
+      setScores([])
+      setNonDisponibile(true)
+    }
     setLoading(false)
   }
+
+  const scheda = (p: Periodo, testo: string) => (
+    <button
+      type="button"
+      onClick={() => setPeriodo(p)}
+      aria-pressed={periodo === p}
+      className={`btn btn-piccolo ${periodo === p ? 'btn-nastro' : 'btn-linea'}`}
+    >
+      {testo}
+    </button>
+  )
 
   // Il segmento giallo dei primi tre è proporzionale: chi sbaglia meno ha il nastro più lungo
   const migliore = scores[0]?.best_score ?? 0
@@ -32,11 +53,23 @@ export default function LeaderboardPage() {
         <h1 className="cifre entra text-[clamp(3.4rem,14vw,7rem)]">Classifica</h1>
         <p className="entra mt-3 text-grafite">Vince chi sbaglia meno centimetri in una partita.</p>
 
+        <div className="entra mt-6 flex flex-wrap gap-3" role="group" aria-label="Periodo della classifica">
+          {scheda('sempre', 'Di sempre')}
+          {scheda('settimana', 'Questa settimana')}
+        </div>
+
         {loading ? (
           <div className="caricamento mt-10" role="status" aria-label="Caricamento classifica" />
+        ) : nonDisponibile ? (
+          <div className="entra mt-10 border-t border-riga pt-8">
+            <p className="text-xl font-bold">Classifica non disponibile</p>
+            <p className="mt-2 text-grafite">Non è stato possibile caricarla. Riprova tra poco.</p>
+          </div>
         ) : scores.length === 0 ? (
           <div className="entra mt-10 border-t border-riga pt-8">
-            <p className="text-xl font-bold">Qui non c&apos;è ancora nessuno</p>
+            <p className="text-xl font-bold">
+              {periodo === 'settimana' ? 'Questa settimana non ha ancora giocato nessuno' : 'Qui non c’è ancora nessuno'}
+            </p>
             <p className="mt-2 text-grafite">Gioca una partita e il primo posto è tuo.</p>
             <Link href="/play" className="btn btn-nastro mt-6">
               Gioca
@@ -50,7 +83,7 @@ export default function LeaderboardPage() {
 
                 return (
                   <li
-                    key={score.id}
+                    key={`${periodo}-${score.id}`}
                     className="riga-entra border-b border-riga py-3.5"
                     style={{ ['--i' as string]: index }}
                   >
@@ -82,7 +115,7 @@ export default function LeaderboardPage() {
             </ol>
 
             <p className="mt-4 text-sm text-grafite">
-              {scores.length} giocatori, aggiornata alle {new Date().toLocaleTimeString('it-IT')}
+              {scores.length} giocatori{periodo === 'settimana' ? ' da lunedì' : ''}, aggiornata alle {new Date().toLocaleTimeString('it-IT')}
             </p>
           </>
         )}

@@ -133,6 +133,23 @@ export async function getLeaderboard(limit: number = 10): Promise<Score[]> {
   return results
 }
 
+// Classifica della settimana in corso (da lunedì): il miglior punteggio di ognuno.
+// Usa la funzione weekly_leaderboard del database (supabase-classifica-settimanale.sql);
+// se la funzione non c'è ancora, lancia un errore
+export async function getWeeklyLeaderboard(limit: number = 20): Promise<Score[]> {
+  const { data, error } = await supabase.rpc('weekly_leaderboard', { max_rows: limit })
+  if (error) throw error
+
+  return ((data ?? []) as { user_id: string; username: string; best_score: number }[]).map((r) => ({
+    id: r.user_id,
+    user_id: r.user_id,
+    best_score: Number(r.best_score),
+    username: sanitizeString(r.username || 'Utente'),
+    created_at: '',
+    updated_at: '',
+  }))
+}
+
 // Salva una nuova partita nella tabella game_sessions
 export async function saveGameSession(
   userId: string,

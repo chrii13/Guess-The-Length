@@ -45,6 +45,7 @@ test('un ospite gioca tre round e vede il punteggio non salvato', async ({ page 
   await expect(page.getByRole('heading', { name: 'Partita terminata' })).toBeVisible()
   await expect(page.getByText(/questo punteggio non è stato salvato/)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Rigioca' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Condividi il punteggio' })).toBeVisible()
   // Senza account non c'è un resoconto da vedere
   await expect(page.getByRole('button', { name: 'Vedi resoconto' })).toHaveCount(0)
 })
@@ -70,6 +71,18 @@ test('la classifica si apre anche senza account', async ({ page }) => {
   await page.goto('/leaderboard')
   await expect(page.getByRole('heading', { level: 1, name: 'Classifica' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Aggiorna classifica' })).toBeVisible()
+
+  // Si passa dalla classifica di sempre a quella della settimana
+  const settimana = page.getByRole('button', { name: 'Questa settimana' })
+  await expect(page.getByRole('button', { name: 'Di sempre' })).toHaveAttribute('aria-pressed', 'true')
+  await settimana.click()
+  await expect(settimana).toHaveAttribute('aria-pressed', 'true')
+})
+
+test("l'anteprima per i link condivisi è un'immagine", async ({ request }) => {
+  const risposta = await request.get('/opengraph-image')
+  expect(risposta.ok()).toBe(true)
+  expect(risposta.headers()['content-type']).toContain('image/png')
 })
 
 test('il footer non mostra indirizzi email', async ({ page }) => {
